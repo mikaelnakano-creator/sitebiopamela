@@ -2,10 +2,10 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import type { ImageSlot } from "@/lib/assets";
 import { cn } from "@/lib/utils";
-import { ImageWithFallback } from "./ImageWithFallback";
 
 type LinkCardVariant = "schedule" | "catalog" | "mentorship" | "course";
 
@@ -21,9 +21,11 @@ type LinkCardProps = {
 
 const variantClasses: Record<LinkCardVariant, string> = {
   schedule: "bg-sage-dark text-ivory",
-  catalog: "border border-[rgba(114,133,127,0.12)] bg-ivory text-text",
+  catalog:
+    "border border-[rgba(114,133,127,0.16)] bg-[linear-gradient(135deg,#f9f8f3_0%,#e9ede3_100%)] text-text",
   mentorship: "bg-graphite text-ivory",
-  course: "border border-[rgba(198,165,102,0.30)] bg-surface text-text"
+  course:
+    "border border-[rgba(198,165,102,0.34)] bg-[linear-gradient(135deg,#ffffff_0%,#f4f2ec_100%)] text-text"
 };
 
 const descriptionClasses: Record<LinkCardVariant, string> = {
@@ -51,14 +53,13 @@ export function LinkCard({
 }: LinkCardProps) {
   const shouldReduceMotion = useReducedMotion();
   const isInternal = href.startsWith("/");
-  const isCatalog = variant === "catalog";
   const isMentorship = variant === "mentorship";
-  const hasSideImage = imageSlot && !isCatalog;
+  const hasImage = Boolean(imageSlot);
 
   const card = (
     <motion.div
       className={cn(
-        "group relative min-h-[150px] overflow-hidden rounded-[26px] p-5 shadow-soft transition duration-300 sm:min-h-[170px] sm:p-6",
+        "group relative min-h-[154px] overflow-hidden rounded-[26px] p-5 shadow-soft transition duration-300 sm:min-h-[172px] sm:p-6",
         variantClasses[variant]
       )}
       initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
@@ -68,36 +69,23 @@ export function LinkCard({
       whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
       whileHover={shouldReduceMotion ? undefined : { y: -2, scale: 1.01 }}
     >
-      {isCatalog && imageSlot ? (
-        <>
-          <ImageWithFallback
-            slot={imageSlot}
-            sizes="(min-width: 768px) 45vw, 100vw"
-            className="absolute inset-0 rounded-[26px]"
-            imageClassName="opacity-[0.42]"
-          />
-          <span
-            className="absolute inset-0 bg-[linear-gradient(180deg,rgba(249,248,243,0.30)_0%,rgba(249,248,243,0.92)_74%)]"
-            aria-hidden="true"
-          />
-        </>
-      ) : null}
-
-      {hasSideImage ? (
+      {hasImage && imageSlot ? (
         <div
           className={cn(
-            "absolute bottom-0 top-0 w-[44%] overflow-hidden",
-            isMentorship ? "left-0 rounded-r-[26px]" : "right-0 rounded-l-[26px]"
+            "pointer-events-none absolute bottom-0 top-0 w-[48%] overflow-visible",
+            isMentorship ? "left-0" : "right-0"
           )}
         >
-          <ImageWithFallback
-            slot={imageSlot}
-            sizes="(min-width: 768px) 22vw, 42vw"
-            className="h-full w-full"
-            imageClassName={cn(
-              "opacity-[0.88]",
-              variant === "course" && "opacity-[0.72]",
-              isMentorship && "opacity-[0.82]"
+          <Image
+            src={imageSlot.src}
+            alt=""
+            fill
+            sizes="(min-width: 768px) 24vw, 48vw"
+            className={cn(
+              "object-contain object-bottom",
+              isMentorship
+                ? "origin-bottom-left -translate-x-[10%] scale-[1.18]"
+                : "origin-bottom-right translate-x-[7%] scale-[1.16]"
             )}
           />
         </div>
@@ -126,14 +114,13 @@ export function LinkCard({
 
       <div
         className={cn(
-          "relative z-10 flex min-h-[110px] max-w-[62%] flex-col justify-between sm:min-h-[122px]",
-          isCatalog && "max-w-[82%] justify-end",
-          isMentorship && "ml-[42%] max-w-[58%] items-end text-right",
-          variant === "course" && "max-w-[63%]"
+          "relative z-10 flex min-h-[112px] flex-col justify-between sm:min-h-[124px]",
+          hasImage ? "max-w-[58%]" : "max-w-none",
+          isMentorship && "ml-[40%] max-w-[60%] items-end text-right"
         )}
       >
         <div>
-          <h2 className="font-sans text-[1.52rem] font-semibold uppercase leading-[0.92] tracking-[0.02em] min-[390px]:text-[1.68rem] sm:text-[2.05rem]">
+          <h2 className="font-sans text-[1.5rem] font-semibold uppercase leading-[0.92] tracking-[0.02em] min-[390px]:text-[1.66rem] sm:text-[2.05rem]">
             {title.map((line) => (
               <span className="block" key={line}>
                 {line}

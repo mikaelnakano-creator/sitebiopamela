@@ -35,6 +35,15 @@ export const imageSlots = {
     height: 1280,
     objectPosition: "52% 42%"
   },
+  scheduleCutout: {
+    src: "/images/pamela-caneta-cutout.png",
+    alt: "Pamela Santos segurando caneta de procedimento",
+    title: "Pamela com caneta de procedimento",
+    description: "Imagem PNG com transparência para card de agendamento.",
+    width: 877,
+    height: 1280,
+    objectPosition: "50% 50%"
+  },
   catalog: {
     src: "/images/pamela-microagulhamento.jpg",
     alt: "Pamela Santos com caneta de microagulhamento",
@@ -43,6 +52,15 @@ export const imageSlots = {
     width: 877,
     height: 1280,
     objectPosition: "50% 34%"
+  },
+  mentorshipCutout: {
+    src: "/images/pamela-seringas-cutout.png",
+    alt: "Pamela Santos segurando seringas profissionais",
+    title: "Pamela com seringas profissionais",
+    description: "Imagem PNG com transparência para card de mentoria.",
+    width: 853,
+    height: 1280,
+    objectPosition: "50% 50%"
   },
   course: {
     src: "/images/pamela-seringas.jpg",

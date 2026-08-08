@@ -8,7 +8,7 @@ const mentorshipMessage =
 
 export function MainLinks() {
   return (
-    <section className="px-4 pb-10 pt-5 sm:px-6 lg:px-8 lg:pb-16" aria-label="Links principais">
+    <section className="px-4 pb-10 pt-4 sm:px-6 lg:px-8 lg:pb-16" aria-label="Links principais">
       <div className="mx-auto max-w-[1040px]">
         <div className="grid gap-4 md:grid-cols-2 md:gap-5">
           <LinkCard
@@ -17,7 +17,7 @@ export function MainLinks() {
             description="WhatsApp"
             ariaLabel="Marcar horário pelo WhatsApp"
             variant="schedule"
-            imageSlot={imageSlots.schedule}
+            imageSlot={imageSlots.scheduleCutout}
           />
           <LinkCard
             href="/catalogo"
@@ -25,7 +25,6 @@ export function MainLinks() {
             description="Ver procedimentos"
             ariaLabel="Abrir catálogo de procedimentos"
             variant="catalog"
-            imageSlot={imageSlots.catalog}
             delay={0.06}
           />
           <LinkCard
@@ -34,7 +33,7 @@ export function MainLinks() {
             description="WhatsApp"
             ariaLabel="Saber mais sobre a mentoria individual pelo WhatsApp"
             variant="mentorship"
-            imageSlot={imageSlots.hero}
+            imageSlot={imageSlots.mentorshipCutout}
             delay={0.12}
           />
           <LinkCard
@@ -43,7 +42,6 @@ export function MainLinks() {
             description="Acessar curso"
             ariaLabel="Acessar Pele Bonita Sem Segredos"
             variant="course"
-            imageSlot={imageSlots.course}
             delay={0.18}
           />
         </div>
