@@ -50,7 +50,7 @@ export function EditorialSection() {
           <p className="mt-2 font-sans text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-sage-dark">
             Esteticista e Cosmetóloga
           </p>
-          <div className="mt-7 space-y-5 font-sans text-base leading-7 text-text/72 sm:text-lg sm:leading-8">
+          <div className="mt-7 space-y-5 font-sans text-base leading-7 text-[rgba(56,55,53,0.72)] sm:text-lg sm:leading-8">
             <p>
               Minha missão é cuidar de cada paciente de forma individual, unindo
               técnica, conhecimento e um olhar atento para valorizar a beleza de

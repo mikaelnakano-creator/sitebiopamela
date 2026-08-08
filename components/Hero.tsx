@@ -23,7 +23,7 @@ export function Hero() {
             sizes="(min-width: 1024px) 760px, calc(100vw - 32px)"
             className="aspect-[4/5] min-h-[420px] rounded-[28px] shadow-soft sm:min-h-[560px] sm:rounded-[32px] lg:min-h-[720px]"
           />
-          <div className="absolute bottom-4 left-4 rounded-full border border-ivory/45 bg-graphite/58 px-4 py-2 backdrop-blur-sm sm:bottom-5 sm:left-5">
+          <div className="absolute bottom-4 left-4 rounded-full border border-[rgba(249,248,243,0.45)] bg-[rgba(38,38,37,0.58)] px-4 py-2 backdrop-blur-sm sm:bottom-5 sm:left-5">
             <p className="max-w-[12rem] font-sans text-[0.68rem] font-semibold uppercase leading-[1.25] tracking-[0.18em] text-ivory sm:max-w-none sm:text-xs">
               Esteticista e Cosmetóloga
             </p>

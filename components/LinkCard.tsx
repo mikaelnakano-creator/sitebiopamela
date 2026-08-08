@@ -21,23 +21,23 @@ type LinkCardProps = {
 
 const variantClasses: Record<LinkCardVariant, string> = {
   schedule: "bg-sage-dark text-ivory",
-  catalog: "border border-sage-dark/12 bg-ivory text-text",
+  catalog: "border border-[rgba(114,133,127,0.12)] bg-ivory text-text",
   mentorship: "bg-graphite text-ivory",
-  course: "border border-gold/30 bg-surface text-text"
+  course: "border border-[rgba(198,165,102,0.30)] bg-surface text-text"
 };
 
 const descriptionClasses: Record<LinkCardVariant, string> = {
-  schedule: "text-ivory/72",
-  catalog: "text-text/62",
-  mentorship: "text-ivory/68",
+  schedule: "text-[rgba(249,248,243,0.72)]",
+  catalog: "text-[rgba(56,55,53,0.62)]",
+  mentorship: "text-[rgba(249,248,243,0.68)]",
   course: "text-sage-dark"
 };
 
 const arrowClasses: Record<LinkCardVariant, string> = {
-  schedule: "border-ivory/42 text-ivory",
-  catalog: "border-text/22 text-text",
-  mentorship: "border-ivory/36 text-ivory",
-  course: "border-gold/45 text-text"
+  schedule: "border-[rgba(249,248,243,0.42)] text-ivory",
+  catalog: "border-[rgba(56,55,53,0.22)] text-text",
+  mentorship: "border-[rgba(249,248,243,0.36)] text-ivory",
+  course: "border-[rgba(198,165,102,0.45)] text-text"
 };
 
 export function LinkCard({
