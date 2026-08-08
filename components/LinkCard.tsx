@@ -6,7 +6,6 @@ import Link from "next/link";
 import type { ImageSlot } from "@/lib/assets";
 import { cn } from "@/lib/utils";
 import { ImageWithFallback } from "./ImageWithFallback";
-import { LilyDecoration } from "./LilyDecoration";
 
 type LinkCardVariant = "schedule" | "catalog" | "mentorship" | "course";
 
@@ -21,10 +20,24 @@ type LinkCardProps = {
 };
 
 const variantClasses: Record<LinkCardVariant, string> = {
-  schedule: "bg-sage text-text",
-  catalog: "bg-text text-white",
-  mentorship: "bg-surface text-text",
-  course: "bg-sage-dark text-white"
+  schedule: "bg-sage-dark text-ivory",
+  catalog: "border border-sage-dark/12 bg-ivory text-text",
+  mentorship: "bg-graphite text-ivory",
+  course: "border border-gold/30 bg-surface text-text"
+};
+
+const descriptionClasses: Record<LinkCardVariant, string> = {
+  schedule: "text-ivory/72",
+  catalog: "text-text/62",
+  mentorship: "text-ivory/68",
+  course: "text-sage-dark"
+};
+
+const arrowClasses: Record<LinkCardVariant, string> = {
+  schedule: "border-ivory/42 text-ivory",
+  catalog: "border-text/22 text-text",
+  mentorship: "border-ivory/36 text-ivory",
+  course: "border-gold/45 text-text"
 };
 
 export function LinkCard({
@@ -38,11 +51,14 @@ export function LinkCard({
 }: LinkCardProps) {
   const shouldReduceMotion = useReducedMotion();
   const isInternal = href.startsWith("/");
+  const isCatalog = variant === "catalog";
+  const isMentorship = variant === "mentorship";
+  const hasSideImage = imageSlot && !isCatalog;
 
   const card = (
     <motion.div
       className={cn(
-        "group relative flex min-h-[148px] overflow-hidden rounded-[8px] p-5 shadow-soft transition-colors duration-300 sm:min-h-[176px] sm:p-6",
+        "group relative min-h-[150px] overflow-hidden rounded-[26px] p-5 shadow-soft transition duration-300 sm:min-h-[170px] sm:p-6",
         variantClasses[variant]
       )}
       initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
@@ -52,41 +68,72 @@ export function LinkCard({
       whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
       whileHover={shouldReduceMotion ? undefined : { y: -2, scale: 1.01 }}
     >
-      {variant === "catalog" && imageSlot ? (
+      {isCatalog && imageSlot ? (
         <>
           <ImageWithFallback
             slot={imageSlot}
             sizes="(min-width: 768px) 45vw, 100vw"
-            className="absolute inset-0 rounded-[8px]"
-            imageClassName="opacity-70"
+            className="absolute inset-0 rounded-[26px]"
+            imageClassName="opacity-[0.42]"
           />
-          <span className="absolute inset-0 bg-text/55" aria-hidden="true" />
+          <span
+            className="absolute inset-0 bg-[linear-gradient(180deg,rgba(249,248,243,0.30)_0%,rgba(249,248,243,0.92)_74%)]"
+            aria-hidden="true"
+          />
         </>
       ) : null}
 
-      {variant === "mentorship" ? (
-        <LilyDecoration className="-right-12 -top-10 h-40 w-40 opacity-45" />
-      ) : null}
-
-      {variant !== "catalog" && imageSlot ? (
-        <div className="absolute bottom-0 right-0 top-0 w-[43%] overflow-hidden rounded-l-[8px]">
+      {hasSideImage ? (
+        <div
+          className={cn(
+            "absolute bottom-0 top-0 w-[44%] overflow-hidden",
+            isMentorship ? "left-0 rounded-r-[26px]" : "right-0 rounded-l-[26px]"
+          )}
+        >
           <ImageWithFallback
             slot={imageSlot}
             sizes="(min-width: 768px) 22vw, 42vw"
             className="h-full w-full"
+            imageClassName={cn(
+              "opacity-[0.88]",
+              variant === "course" && "opacity-[0.72]",
+              isMentorship && "opacity-[0.82]"
+            )}
           />
         </div>
       ) : null}
 
+      {variant === "schedule" ? (
+        <span
+          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(114,133,127,1)_0%,rgba(114,133,127,0.94)_56%,rgba(114,133,127,0.25)_100%)]"
+          aria-hidden="true"
+        />
+      ) : null}
+
+      {isMentorship ? (
+        <span
+          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(38,38,37,0.16)_0%,rgba(38,38,37,0.88)_44%,rgba(38,38,37,1)_100%)]"
+          aria-hidden="true"
+        />
+      ) : null}
+
+      {variant === "course" ? (
+        <span
+          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,0.98)_0%,rgba(255,255,255,0.90)_58%,rgba(255,255,255,0.18)_100%)]"
+          aria-hidden="true"
+        />
+      ) : null}
+
       <div
         className={cn(
-          "relative z-10 flex min-h-full max-w-[68%] flex-col justify-between",
-          variant === "catalog" && "max-w-[88%]",
-          variant === "mentorship" && "max-w-[92%]"
+          "relative z-10 flex min-h-[110px] max-w-[62%] flex-col justify-between sm:min-h-[122px]",
+          isCatalog && "max-w-[82%] justify-end",
+          isMentorship && "ml-[42%] max-w-[58%] items-end text-right",
+          variant === "course" && "max-w-[63%]"
         )}
       >
         <div>
-          <h2 className="font-sans text-[1.72rem] font-semibold uppercase leading-[0.92] tracking-[0.02em] sm:text-[2.1rem]">
+          <h2 className="font-sans text-[1.52rem] font-semibold uppercase leading-[0.92] tracking-[0.02em] min-[390px]:text-[1.68rem] sm:text-[2.05rem]">
             {title.map((line) => (
               <span className="block" key={line}>
                 {line}
@@ -95,8 +142,8 @@ export function LinkCard({
           </h2>
           <p
             className={cn(
-              "mt-3 max-w-[15rem] font-sans text-sm leading-5",
-              variant === "catalog" || variant === "course" ? "text-white/78" : "text-text/68"
+              "mt-3 font-sans text-[0.7rem] font-semibold uppercase tracking-[0.16em]",
+              descriptionClasses[variant]
             )}
           >
             {description}
@@ -104,10 +151,8 @@ export function LinkCard({
         </div>
         <span
           className={cn(
-            "mt-5 inline-flex h-9 w-9 items-center justify-center rounded-full border transition duration-300 group-hover:translate-x-0.5",
-            variant === "catalog" || variant === "course"
-              ? "border-white/45 text-white"
-              : "border-text/25 text-text"
+            "mt-5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition duration-300 group-hover:translate-x-0.5 sm:h-10 sm:w-10",
+            arrowClasses[variant]
           )}
           aria-hidden="true"
         >

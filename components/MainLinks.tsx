@@ -8,19 +8,13 @@ const mentorshipMessage =
 
 export function MainLinks() {
   return (
-    <section className="px-4 py-8 sm:px-6 lg:px-8" aria-labelledby="links-principais">
-      <div className="mx-auto max-w-6xl">
-        <p
-          id="links-principais"
-          className="mb-4 font-sans text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-sage-dark"
-        >
-          Escolha seu próximo cuidado
-        </p>
+    <section className="px-4 pb-10 pt-5 sm:px-6 lg:px-8 lg:pb-16" aria-label="Links principais">
+      <div className="mx-auto max-w-[1040px]">
         <div className="grid gap-4 md:grid-cols-2 md:gap-5">
           <LinkCard
             href={createWhatsAppLink(scheduleMessage)}
             title={["Marque seu", "horário"]}
-            description="Atendimento personalizado para cuidar de você."
+            description="WhatsApp"
             ariaLabel="Marcar horário pelo WhatsApp"
             variant="schedule"
             imageSlot={imageSlots.schedule}
@@ -28,7 +22,7 @@ export function MainLinks() {
           <LinkCard
             href="/catalogo"
             title={["Catálogo de", "procedimentos"]}
-            description="Conheça os tratamentos, valores e condições."
+            description="Ver procedimentos"
             ariaLabel="Abrir catálogo de procedimentos"
             variant="catalog"
             imageSlot={imageSlots.catalog}
@@ -37,15 +31,16 @@ export function MainLinks() {
           <LinkCard
             href={createWhatsAppLink(mentorshipMessage)}
             title={["Mentoria", "individual"]}
-            description="Acompanhamento individual com Pamela Santos."
+            description="WhatsApp"
             ariaLabel="Saber mais sobre a mentoria individual pelo WhatsApp"
             variant="mentorship"
+            imageSlot={imageSlots.hero}
             delay={0.12}
           />
           <LinkCard
             href={siteConfig.courseUrl}
             title={["Pele bonita", "sem segredos"]}
-            description="Aprenda a cuidar melhor da sua pele."
+            description="Acessar curso"
             ariaLabel="Acessar Pele Bonita Sem Segredos"
             variant="course"
             imageSlot={imageSlots.course}
