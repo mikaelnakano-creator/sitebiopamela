@@ -24,7 +24,7 @@ export const procedimentos: Procedure[] = [
     id: "toxina-botulinica",
     name: "Toxina Botulínica",
     messageName: "Toxina Botulínica",
-    price: "R$ 799,00",
+    price: "R$ 799",
     priceNote: "por sessão",
     description:
       "Procedimento destinado à suavização de linhas de expressão, buscando preservar uma aparência natural e equilibrada."
@@ -33,7 +33,7 @@ export const procedimentos: Procedure[] = [
     id: "microagulhamento",
     name: "Microagulhamento",
     messageName: "Microagulhamento",
-    price: "R$ 319,00",
+    price: "R$ 319",
     priceNote: "por sessão",
     description:
       "Indicado para cicatrizes de acne, manchas e linhas de expressão. Estimula a produção de colágeno e auxilia na melhora da textura da pele."
@@ -42,7 +42,7 @@ export const procedimentos: Procedure[] = [
     id: "limpeza-de-pele-premium",
     name: "Limpeza de Pele Premium",
     messageName: "Limpeza de Pele Premium",
-    price: "R$ 210,00",
+    price: "R$ 210",
     priceNote: "por sessão",
     description:
       "A Limpeza de Pele Premium é personalizada para cada paciente e tipo de pele.",
@@ -65,7 +65,7 @@ export const procedimentos: Procedure[] = [
     id: "dermaplaning",
     name: "Dermaplaning",
     messageName: "Dermaplaning",
-    price: "R$ 99,00",
+    price: "R$ 99",
     priceNote: "por sessão",
     description:
       "Esfoliação superficial que auxilia na remoção de células mortas e melhora a textura e luminosidade da pele."
@@ -74,7 +74,7 @@ export const procedimentos: Procedure[] = [
     id: "peeling-herbal",
     name: "Peeling Herbal",
     messageName: "Peeling Herbal",
-    price: "R$ 699,00",
+    price: "R$ 699",
     priceNote: "por sessão",
     description: "Tratamento indicado para melhora da textura da pele, manchas e oleosidade.",
     highlight: "Incluso: Avaliação + Limpeza de Pele + Peeling + Hidratação"
@@ -83,7 +83,7 @@ export const procedimentos: Procedure[] = [
     id: "peeling-perfect-peel-system-clareador",
     name: "Peeling Perfect Peel System Clareador",
     messageName: "Peeling Perfect Peel System Clareador",
-    price: "R$ 800,00",
+    price: "R$ 800",
     priceNote: "protocolo",
     badge: "4 sessões",
     description: "Protocolo de tratamento clareador realizado em quatro sessões."
@@ -92,7 +92,7 @@ export const procedimentos: Procedure[] = [
     id: "revitalizacao-facial",
     name: "Revitalização Facial",
     messageName: "Revitalização Facial",
-    price: "R$ 159,00",
+    price: "R$ 159",
     priceNote: "por sessão",
     description:
       "Tratamento focado em devolver hidratação, luminosidade e aparência revitalizada à pele."
@@ -117,7 +117,7 @@ export const procedimentos: Procedure[] = [
     id: "ventosaterapia",
     name: "Ventosaterapia",
     messageName: "Ventosaterapia",
-    price: "R$ 130,00",
+    price: "R$ 130",
     priceNote: "por sessão",
     description:
       "Técnica complementar realizada com ventosas, promovendo relaxamento e cuidado corporal."
@@ -126,7 +126,7 @@ export const procedimentos: Procedure[] = [
     id: "drenagem-linfatica",
     name: "Drenagem Linfática",
     messageName: "Drenagem Linfática",
-    price: "R$ 199,00",
+    price: "R$ 199",
     priceNote: "por sessão",
     description:
       "Massagem realizada com movimentos suaves e específicos, direcionada ao cuidado corporal e bem-estar."
@@ -135,7 +135,7 @@ export const procedimentos: Procedure[] = [
     id: "tratamento-cicatrizes-acne",
     name: "Tratamento para Cicatrizes de Acne",
     messageName: "Tratamento para Cicatrizes de Acne",
-    price: "R$ 989,00",
+    price: "R$ 989",
     priceNote: "protocolo",
     badge: "4 sessões",
     description:
@@ -148,21 +148,21 @@ export const pacotes: ProcedurePackage[] = [
     id: "pacote-microagulhamento",
     name: "Microagulhamento",
     normalValue: "R$ 1.276",
-    calculation: "4 × R$ 319,00",
+    calculation: "4 × R$ 319",
     finalValue: "R$ 1.021"
   },
   {
     id: "pacote-limpeza-premium",
     name: "Limpeza de Pele Premium",
     normalValue: "R$ 840",
-    calculation: "4 × R$ 210,00",
+    calculation: "4 × R$ 210",
     finalValue: "R$ 672"
   },
   {
     id: "pacote-drenagem-linfatica",
     name: "Drenagem Linfática",
     normalValue: "R$ 796",
-    calculation: "4 × R$ 199,00",
+    calculation: "4 × R$ 199",
     finalValue: "R$ 637"
   },
   {
@@ -176,7 +176,7 @@ export const pacotes: ProcedurePackage[] = [
     id: "pacote-ventosaterapia",
     name: "Ventosaterapia",
     normalValue: "R$ 520",
-    calculation: "4 × R$ 130,00",
+    calculation: "4 × R$ 130",
     finalValue: "R$ 416"
   }
 ];

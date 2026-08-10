@@ -7,8 +7,10 @@ export function Footer() {
   return (
     <footer className="bg-sage-dark px-5 py-10 text-ivory min-[390px]:px-6 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-[980px]">
-        <address className="font-sans text-[0.86rem] leading-7 text-ivory/82 not-italic">
-          <span className="block whitespace-nowrap">{siteConfig.address.line1}</span>
+        <address className="font-sans text-[0.84rem] leading-7 text-ivory/82 not-italic min-[390px]:text-[0.86rem]">
+          <span className="block whitespace-normal min-[390px]:whitespace-nowrap">
+            {siteConfig.address.line1}
+          </span>
           <span className="block whitespace-nowrap">{siteConfig.address.line2}</span>
         </address>
 

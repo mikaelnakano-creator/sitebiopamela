@@ -22,7 +22,7 @@ export function MainLinks() {
         <motion.a
           href={createWhatsAppLink(scheduleMessage)}
           aria-label="Agendar horario pelo WhatsApp"
-          className="group flex min-h-[60px] items-center justify-between rounded-[6px] bg-sage-dark px-5 font-sans text-[0.82rem] font-semibold uppercase tracking-[0.18em] text-ivory transition hover:bg-graphite focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold active:scale-[0.99]"
+          className="group flex min-h-[66px] items-center justify-between rounded-[5px] bg-sage-dark px-6 font-sans text-[0.78rem] font-semibold uppercase tracking-[0.2em] text-ivory transition hover:bg-[#5f716b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold active:scale-[0.99] min-[390px]:px-7"
           initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
           whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-70px" }}

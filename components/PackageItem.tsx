@@ -16,7 +16,7 @@ export function PackageItem({ pack, index }: PackageItemProps) {
 
   return (
     <motion.article
-      className="rounded-[8px] border border-sage-dark/10 bg-sage-light p-5"
+      className="rounded-[6px] border border-sage-dark/8 bg-sage-light/90 p-5 transition-colors hover:bg-[#cbd9c3]"
       initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
       whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-70px" }}
@@ -28,19 +28,25 @@ export function PackageItem({ pack, index }: PackageItemProps) {
       <h3 className="mt-4 font-display text-[2.1rem] font-medium leading-[0.95] text-text">
         {pack.name}
       </h3>
-      <div className="mt-5 grid grid-cols-[1fr_auto] items-end gap-4 border-t border-sage-dark/14 pt-4">
-        <div className="font-sans text-[0.76rem] uppercase tracking-[0.16em] text-text/58">
-          <p>{pack.calculation}</p>
-          <p className="mt-2 line-through">{pack.normalValue}</p>
+      <div className="mt-5 border-t border-sage-dark/12 pt-4">
+        <p className="font-sans text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-text/52">
+          Protocolo · 4 sessões
+        </p>
+        <div className="mt-5 grid grid-cols-[1fr_auto] items-end gap-4">
+          <p className="font-sans text-[0.78rem] uppercase tracking-[0.14em] text-text/52 line-through">
+            {pack.normalValue}
+          </p>
+          <p className="font-display text-[2.3rem] leading-none text-text">
+            {pack.finalValue}
+          </p>
         </div>
-        <p className="font-display text-[2.25rem] leading-none text-text">{pack.finalValue}</p>
       </div>
       <a
         href={createWhatsAppLink(message)}
-        aria-label={`Tenho interesse no pacote de 4 sessoes de ${pack.name}`}
-        className="mt-5 inline-flex min-h-11 items-center gap-2 font-sans text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-sage-dark transition hover:text-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+        aria-label={`Quero este protocolo de 4 sessoes de ${pack.name}`}
+        className="mt-5 inline-flex min-h-11 items-center gap-2 font-sans text-[0.68rem] font-semibold uppercase tracking-[0.17em] text-sage-dark transition hover:text-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
       >
-        Tenho interesse
+        Quero este protocolo
         <ArrowRight size={15} strokeWidth={1.55} aria-hidden="true" />
       </a>
     </motion.article>

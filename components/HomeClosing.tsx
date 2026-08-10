@@ -18,8 +18,10 @@ export function HomeClosing() {
         viewport={{ once: true, margin: "-80px" }}
         transition={{ duration: 0.5, ease: "easeOut" }}
       >
-        <address className="font-sans text-[0.86rem] leading-7 text-ivory/82 not-italic">
-          <span className="block whitespace-nowrap">{siteConfig.address.line1}</span>
+        <address className="font-sans text-[0.84rem] leading-7 text-ivory/82 not-italic min-[390px]:text-[0.86rem]">
+          <span className="block whitespace-normal min-[390px]:whitespace-nowrap">
+            {siteConfig.address.line1}
+          </span>
           <span className="block whitespace-nowrap">{siteConfig.address.line2}</span>
         </address>
 

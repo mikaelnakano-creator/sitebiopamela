@@ -16,14 +16,14 @@ export function CatalogFeature() {
       className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
     >
       <motion.div
-        className="group relative min-h-[210px] overflow-hidden rounded-[8px] border border-sage-dark/10 bg-sage-light p-6 text-text"
+        className="group relative min-h-[224px] overflow-hidden rounded-[6px] border border-sage-dark/8 bg-sage-light p-6 text-text transition-colors hover:bg-[#c9d7c2]"
         initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
         whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-70px" }}
         transition={{ duration: 0.5, delay: 0.08, ease: "easeOut" }}
         whileTap={shouldReduceMotion ? undefined : { scale: 0.992 }}
       >
-        <div className="relative z-10 max-w-[72%]">
+        <div className="relative z-10 max-w-[64%]">
           <p className="font-sans text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-sage-dark">
             Catálogo
           </p>
@@ -31,7 +31,7 @@ export function CatalogFeature() {
             Procedimentos
           </h2>
           <p className="mt-5 inline-flex items-center gap-2 font-sans text-[0.76rem] font-semibold uppercase tracking-[0.15em] text-sage-dark">
-            Ver tratamentos e valores
+            Conheça os tratamentos
             <ArrowRight
               size={16}
               strokeWidth={1.6}
@@ -41,7 +41,7 @@ export function CatalogFeature() {
           </p>
         </div>
 
-        <div className="pointer-events-none absolute bottom-0 right-[-10%] top-8 w-[42%] min-[390px]:right-[-7%]">
+        <div className="pointer-events-none absolute bottom-0 right-0 top-0 w-[44%] min-[390px]:w-[46%] min-[430px]:w-[47%]">
           <Image
             src={imageSlots.scheduleCutout.src}
             alt=""

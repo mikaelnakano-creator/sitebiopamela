@@ -22,7 +22,7 @@ export function EditorialLink({
   const shouldReduceMotion = useReducedMotion();
   const isInternal = href.startsWith("/");
   const className =
-    "group flex min-h-[82px] items-center justify-between gap-4 border-b border-text/12 py-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold";
+    "group flex min-h-[86px] items-center justify-between gap-4 border-b border-text/10 py-4 transition-colors hover:border-sage-dark/26 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold";
 
   const content = (
     <motion.div
@@ -33,10 +33,10 @@ export function EditorialLink({
       transition={{ duration: 0.45, delay, ease: "easeOut" }}
     >
       <span>
-        <span className="block font-display text-[1.62rem] font-medium leading-none text-text min-[390px]:text-[1.82rem]">
+        <span className="block font-display text-[1.66rem] font-medium leading-none text-text min-[390px]:text-[1.86rem]">
           {title}
         </span>
-        <span className="mt-2 block font-sans text-[0.78rem] leading-5 text-text/58">
+        <span className="mt-2 block font-sans text-[0.77rem] leading-5 text-text/56">
           {description}
         </span>
       </span>
