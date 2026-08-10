@@ -147,36 +147,36 @@ export const pacotes: ProcedurePackage[] = [
   {
     id: "pacote-microagulhamento",
     name: "Microagulhamento",
-    normalValue: "R$ 1.276,00",
+    normalValue: "R$ 1.276",
     calculation: "4 × R$ 319,00",
-    finalValue: "R$ 1.020,80"
+    finalValue: "R$ 1.021"
   },
   {
     id: "pacote-limpeza-premium",
     name: "Limpeza de Pele Premium",
-    normalValue: "R$ 840,00",
+    normalValue: "R$ 840",
     calculation: "4 × R$ 210,00",
-    finalValue: "R$ 672,00"
+    finalValue: "R$ 672"
   },
   {
     id: "pacote-drenagem-linfatica",
     name: "Drenagem Linfática",
-    normalValue: "R$ 796,00",
+    normalValue: "R$ 796",
     calculation: "4 × R$ 199,00",
-    finalValue: "R$ 636,80"
+    finalValue: "R$ 637"
   },
   {
     id: "pacote-massagem-relaxante",
     name: "Massagem Relaxante",
     normalValue: "R$ 959,60",
     calculation: "4 × R$ 239,90",
-    finalValue: "R$ 767,68"
+    finalValue: "R$ 768"
   },
   {
     id: "pacote-ventosaterapia",
     name: "Ventosaterapia",
-    normalValue: "R$ 520,00",
+    normalValue: "R$ 520",
     calculation: "4 × R$ 130,00",
-    finalValue: "R$ 416,00"
+    finalValue: "R$ 416"
   }
 ];

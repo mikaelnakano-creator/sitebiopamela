@@ -26,8 +26,8 @@ export function CatalogHeader() {
             Procedimentos
           </h1>
           <p className="mt-7 max-w-[32rem] font-sans text-[1rem] leading-7 text-text/68 sm:text-lg sm:leading-8">
-            Tratamentos personalizados, pensados de acordo com as necessidades de
-            cada pele.
+            Cuidados personalizados, pensados de acordo com as necessidades de cada
+            pele.
           </p>
         </div>
       </div>

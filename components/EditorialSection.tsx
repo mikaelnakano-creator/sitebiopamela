@@ -37,13 +37,7 @@ export function EditorialSection() {
         </div>
 
         <div className="lg:pt-10">
-          <h2 className="font-display text-[3.15rem] font-medium leading-[0.92] text-text min-[390px]:text-[3.45rem] sm:text-[4.4rem]">
-            Pamela Santos
-          </h2>
-          <p className="mt-4 font-sans text-[0.72rem] font-semibold uppercase tracking-[0.26em] text-sage-dark">
-            Esteticista · Cosmetóloga
-          </p>
-          <p className="mt-8 max-w-[33rem] font-sans text-[1.02rem] leading-8 text-text/72 sm:text-lg sm:leading-9">
+          <p className="max-w-[33rem] font-sans text-[1.02rem] leading-8 text-text/72 sm:text-lg sm:leading-9">
             Meu propósito é oferecer um cuidado individualizado, unindo técnica,
             conhecimento e sensibilidade para valorizar a beleza de forma natural.
             Cada atendimento é pensado respeitando as características, necessidades

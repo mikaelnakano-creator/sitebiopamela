@@ -28,19 +28,8 @@ export default function CatalogoPage() {
     <main className="bg-background">
       <CatalogHeader />
 
-      <section className="px-5 py-8 min-[390px]:px-6 sm:px-6 lg:px-8" aria-labelledby="lista">
+      <section className="px-5 py-8 min-[390px]:px-6 sm:px-6 lg:px-8" aria-label="Procedimentos">
         <div className="mx-auto max-w-[980px]">
-          <div className="mb-7 flex items-end justify-between gap-5">
-            <div>
-              <p className="font-sans text-[0.72rem] font-semibold uppercase tracking-[0.28em] text-sage-dark">
-                Tratamentos
-              </p>
-              <h2 id="lista" className="mt-3 font-display text-[2.7rem] font-medium text-text">
-                Lista editorial
-              </h2>
-            </div>
-          </div>
-
           <div className="border-t border-text/12">
             {procedimentos.map((procedure, index) => (
               <ProcedureAccordion key={procedure.id} procedure={procedure} index={index} />
