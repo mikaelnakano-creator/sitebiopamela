@@ -52,8 +52,7 @@ export default function CatalogoPage() {
                 Protocolos de 4 sessões
               </h2>
               <p className="mt-6 max-w-[28rem] font-sans text-base leading-7 text-text/68">
-                Protocolos com 4 sessões do mesmo procedimento e 20% OFF sobre o valor
-                das sessões individuais.
+                Protocolos com 4 sessões do mesmo procedimento.
               </p>
             </div>
 
