@@ -10,12 +10,20 @@ export type ImageSlot = {
 
 export const imageSlots = {
   logo: {
-    src: "/logo/pamela-santos.png",
-    alt: "Logotipo Pamela Santos Estética Avançada",
-    title: "Logo da marca",
-    description: "Adicione o arquivo original da identidade visual.",
-    width: 900,
-    height: 420
+    src: "/logo/pamela-logo-horizontal.png",
+    alt: "Logotipo horizontal Pamela Santos Estetica Avancada",
+    title: "Logo horizontal da marca",
+    description: "Versao horizontal da identidade visual.",
+    width: 5103,
+    height: 1059
+  },
+  logoStacked: {
+    src: "/logo/pamela-logo-stacked.png",
+    alt: "Logotipo empilhado Pamela Santos Estetica Avancada",
+    title: "Logo empilhada da marca",
+    description: "Versao empilhada da identidade visual.",
+    width: 3107,
+    height: 1594
   },
   hero: {
     src: "/images/pamela-hero.jpg",

@@ -1,5 +1,9 @@
-import { LinkCard } from "@/components/LinkCard";
-import { imageSlots } from "@/lib/assets";
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import { CatalogFeature } from "@/components/CatalogFeature";
+import { EditorialLink } from "@/components/EditorialLink";
 import { createWhatsAppLink, siteConfig } from "@/lib/config";
 
 const scheduleMessage = "Olá, Pamela! Vim pelo Instagram e gostaria de agendar meu horário.";
@@ -7,44 +11,52 @@ const mentorshipMessage =
   "Olá, Pamela! Vim pelo Instagram e quero saber mais sobre a Mentoria Individual.";
 
 export function MainLinks() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
-    <section className="px-4 pb-10 pt-4 sm:px-6 lg:px-8 lg:pb-16" aria-label="Links principais">
-      <div className="mx-auto max-w-[1040px]">
-        <div className="grid gap-4 md:grid-cols-2 md:gap-5">
-          <LinkCard
-            href={createWhatsAppLink(scheduleMessage)}
-            title={["Marque seu", "horário"]}
-            description="WhatsApp"
-            ariaLabel="Marcar horário pelo WhatsApp"
-            variant="schedule"
-            imageSlot={imageSlots.scheduleCutout}
+    <section
+      className="px-5 pb-10 pt-7 min-[390px]:px-6 sm:px-6 lg:px-8"
+      aria-label="Links principais"
+    >
+      <div className="mx-auto max-w-[620px]">
+        <motion.a
+          href={createWhatsAppLink(scheduleMessage)}
+          aria-label="Agendar horario pelo WhatsApp"
+          className="group flex min-h-[60px] items-center justify-between rounded-[6px] bg-sage-dark px-5 font-sans text-[0.82rem] font-semibold uppercase tracking-[0.18em] text-ivory transition hover:bg-graphite focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold active:scale-[0.99]"
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+          whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-70px" }}
+          transition={{ duration: 0.48, ease: "easeOut" }}
+        >
+          Agendar horário
+          <ArrowRight
+            size={18}
+            strokeWidth={1.55}
+            aria-hidden="true"
+            className="transition group-hover:translate-x-1"
           />
-          <LinkCard
-            href="/catalogo"
-            title={["Catálogo de", "procedimentos"]}
-            description="Ver procedimentos"
-            ariaLabel="Abrir catálogo de procedimentos"
-            variant="catalog"
-            delay={0.06}
-          />
-          <LinkCard
-            href={createWhatsAppLink(mentorshipMessage)}
-            title={["Mentoria", "individual"]}
-            description="WhatsApp"
-            ariaLabel="Saber mais sobre a mentoria individual pelo WhatsApp"
-            variant="mentorship"
-            imageSlot={imageSlots.mentorshipCutout}
-            delay={0.12}
-          />
-          <LinkCard
-            href={siteConfig.courseUrl}
-            title={["Pele bonita", "sem segredos"]}
-            description="Acessar curso"
-            ariaLabel="Acessar Pele Bonita Sem Segredos"
-            variant="course"
-            delay={0.18}
-          />
+        </motion.a>
+
+        <div className="mt-4">
+          <CatalogFeature />
         </div>
+
+        <nav className="mt-4" aria-label="Outros acessos">
+          <EditorialLink
+            href={createWhatsAppLink(mentorshipMessage)}
+            title="Mentoria individual"
+            description="Atendimento individual para profissionais"
+            ariaLabel="Saber mais sobre a mentoria individual pelo WhatsApp"
+            delay={0.14}
+          />
+          <EditorialLink
+            href={siteConfig.courseUrl}
+            title="Pele bonita sem segredos"
+            description="Curso online de cuidados com a pele"
+            ariaLabel="Acessar Pele Bonita Sem Segredos"
+            delay={0.2}
+          />
+        </nav>
       </div>
     </section>
   );

@@ -25,7 +25,7 @@ const config: Config = {
         sans: ["var(--font-body)"]
       },
       boxShadow: {
-        soft: "0 18px 45px rgba(56, 55, 53, 0.08)"
+        soft: "0 10px 28px rgba(56, 51, 49, 0.045)"
       }
     }
   },

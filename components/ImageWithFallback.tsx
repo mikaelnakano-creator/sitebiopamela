@@ -26,7 +26,7 @@ export function ImageWithFallback({
   return (
     <div className={cn("relative overflow-hidden bg-surface", className)}>
       {showFallback ? (
-        <div className="absolute inset-0 flex flex-col justify-end gap-2 bg-[linear-gradient(135deg,#f9f8f3,#e5e8dd)] p-5 text-left">
+        <div className="absolute inset-0 flex flex-col justify-end gap-2 bg-sage-light p-5 text-left">
           <span className="h-px w-12 bg-gold" />
           <span className="font-sans text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-sage-dark">
             {slot.title}

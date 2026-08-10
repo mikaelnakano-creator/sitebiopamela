@@ -1,7 +1,8 @@
-Coloque aqui o arquivo original do logotipo da Pamela Santos.
+Logotipos da Pamela Santos guardados para uso no projeto.
 
-Nome esperado pelo site:
+Arquivos disponiveis:
 
-- pamela-santos.png
+- pamela-logo-horizontal.png
+- pamela-logo-stacked.png
 
-Se o arquivo tiver outro nome, atualize `lib/assets.ts`.
+Os caminhos tambem estao registrados em `lib/assets.ts`.

@@ -1,32 +1,45 @@
-import { BrandMark } from "@/components/BrandMark";
+import { ArrowUpRight } from "lucide-react";
 import { createWhatsAppLink, siteConfig } from "@/lib/config";
 
 const footerMessage = "Olá, Pamela! Vim pelo Instagram e gostaria de falar com você.";
 
 export function Footer() {
   return (
-    <footer className="px-4 pb-8 pt-12 sm:px-6 lg:px-8">
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 border-t border-text/12 pt-8 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <BrandMark compact />
-          <p className="mt-4 font-display text-2xl italic text-sage-dark">beleza com propósito</p>
-        </div>
-        <nav className="flex flex-wrap gap-4 font-sans text-sm uppercase tracking-[0.16em] text-text/70">
-          {siteConfig.instagram ? (
-            <a
-              href={siteConfig.instagram}
-              className="transition hover:text-sage-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
-            >
-              Instagram
-            </a>
-          ) : (
-            <span>Instagram</span>
-          )}
+    <footer className="bg-sage-dark px-5 py-10 text-ivory min-[390px]:px-6 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[980px]">
+        <address className="font-sans text-[0.86rem] leading-7 text-ivory/82 not-italic">
+          <span className="block whitespace-nowrap">
+            {siteConfig.address.street} - {siteConfig.address.district}
+          </span>
+          <span className="block whitespace-nowrap">
+            {siteConfig.address.city}, {siteConfig.address.zip}
+          </span>
+        </address>
+
+        <nav className="mt-8 grid max-w-[22rem] gap-0 border-t border-ivory/18 font-sans text-[0.74rem] font-semibold uppercase tracking-[0.2em]">
           <a
             href={createWhatsAppLink(footerMessage)}
-            className="transition hover:text-sage-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+            className="group flex min-h-[50px] items-center justify-between border-b border-ivory/18 transition hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
           >
             WhatsApp
+            <ArrowUpRight
+              size={16}
+              strokeWidth={1.5}
+              aria-hidden="true"
+              className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
+          </a>
+          <a
+            href={siteConfig.instagram}
+            className="group flex min-h-[50px] items-center justify-between border-b border-ivory/18 transition hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+          >
+            Instagram
+            <ArrowUpRight
+              size={16}
+              strokeWidth={1.5}
+              aria-hidden="true"
+              className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
           </a>
         </nav>
       </div>
