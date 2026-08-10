@@ -23,11 +23,11 @@ export function CatalogFeature() {
         transition={{ duration: 0.5, delay: 0.08, ease: "easeOut" }}
         whileTap={shouldReduceMotion ? undefined : { scale: 0.992 }}
       >
-        <div className="relative z-10 max-w-[64%]">
+        <div className="relative z-10 max-w-[62%]">
           <p className="font-sans text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-sage-dark">
             Catálogo
           </p>
-          <h2 className="mt-4 font-display text-[2.32rem] font-medium leading-[0.92] text-text min-[390px]:text-[2.5rem] min-[430px]:text-[2.72rem]">
+          <h2 className="mt-4 whitespace-nowrap font-display text-[2.05rem] font-medium leading-[0.92] text-text min-[390px]:text-[2.2rem] min-[430px]:text-[2.4rem]">
             Procedimentos
           </h2>
           <p className="mt-5 inline-flex items-center gap-2 font-sans text-[0.76rem] font-semibold uppercase tracking-[0.15em] text-sage-dark">
@@ -41,7 +41,7 @@ export function CatalogFeature() {
           </p>
         </div>
 
-        <div className="pointer-events-none absolute bottom-0 right-0 top-0 w-[44%] min-[390px]:w-[46%] min-[430px]:w-[47%]">
+        <div className="pointer-events-none absolute bottom-0 right-[-10%] top-0 w-[44%] min-[390px]:right-[-11%] min-[390px]:w-[46%] min-[430px]:right-[-12%] min-[430px]:w-[47%]">
           <Image
             src={imageSlots.scheduleCutout.src}
             alt=""
