@@ -19,12 +19,8 @@ export function HomeClosing() {
         transition={{ duration: 0.5, ease: "easeOut" }}
       >
         <address className="font-sans text-[0.86rem] leading-7 text-ivory/82 not-italic">
-          <span className="block whitespace-nowrap">
-            {siteConfig.address.street} - {siteConfig.address.district}
-          </span>
-          <span className="block whitespace-nowrap">
-            {siteConfig.address.city}, {siteConfig.address.zip}
-          </span>
+          <span className="block whitespace-nowrap">{siteConfig.address.line1}</span>
+          <span className="block whitespace-nowrap">{siteConfig.address.line2}</span>
         </address>
 
         <nav className="mt-9 border-t border-ivory/18 font-sans text-[0.76rem] font-semibold uppercase tracking-[0.2em]">

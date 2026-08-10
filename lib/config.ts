@@ -8,10 +8,8 @@ export const siteConfig = {
     "https://www.instagram.com/pamelasantos.estetic/",
   instagramHandle: "@pamelasantos.estetic",
   address: {
-    street: "Av. Presidente Marques, 1300",
-    district: "Santa Helena",
-    city: "Cuiabá - MT",
-    zip: "78030-440"
+    line1: "Av. Presidente Marques, 1300 - Santa Helena",
+    line2: "Cuiabá - MT, 78030-440"
   },
   courseUrl: "https://pelebonitasemsegredos.vercel.app/#",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
